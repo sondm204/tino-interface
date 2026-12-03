@@ -1,0 +1,600 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--tg-theme-text-color, #202523);
+  background: var(--tg-theme-bg-color, #ffffff);
+  --surface: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #202523);
+  --muted: var(--tg-theme-hint-color, #727b77);
+  --soft: var(--tg-theme-secondary-bg-color, #f4f6f5);
+  --line: color-mix(in srgb, var(--text) 11%, transparent);
+  --accent: #148463;
+  --accent-soft: #eaf5ef;
+  --content-top: 0px;
+  --content-bottom: 0px;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button svg {
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 26px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 17px;
+}
+h3 {
+  font-size: 15px;
+}
+.app {
+  max-width: 720px;
+  min-height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: max(env(safe-area-inset-top), var(--content-top));
+}
+.app-header {
+  height: 76px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 750;
+}
+.brand img {
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+  border-radius: 7px;
+}
+.header-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+main {
+  padding: 28px 24px 40px;
+  flex: 1;
+}
+.page-heading {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.icon-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.icon-button:hover:not(:disabled) {
+  background: var(--soft);
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+.wallet-list {
+  display: grid;
+  gap: 12px;
+}
+.wallet-row {
+  padding: 18px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+}
+.wallet-row:hover {
+  border-color: var(--accent);
+}
+.row-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.row-icon.personal {
+  color: #b36c26;
+  background: #fff3df;
+}
+.wallet-info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.wallet-info strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.wallet-info > span {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.currency-tag {
+  font-size: 10px;
+  font-weight: 650;
+  border: 1px solid var(--line);
+  padding: 4px 5px;
+  border-radius: 4px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.back-link,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+.back-link {
+  margin-bottom: 15px;
+}
+.month-summary {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0 24px;
+  margin-bottom: 22px;
+}
+.month-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.month-control > svg {
+  margin-right: auto;
+  color: var(--muted);
+}
+.month-input input {
+  width: 148px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 2px;
+}
+.total {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.summary-count {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.add-button {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.expense-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(80px, auto);
+  align-items: start;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.expense-row .row-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.expense-info {
+  min-width: 0;
+}
+.expense-info h3 {
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.expense-info p {
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.expense-info .expense-note {
+  font-size: 11px;
+}
+.expense-amount {
+  text-align: right;
+  font-size: 13px;
+  padding-top: 3px;
+  max-width: 150px;
+  overflow-wrap: anywhere;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 20px;
+  font-size: 13px;
+}
+.empty {
+  padding: 45px 10px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.empty > svg {
+  color: var(--muted);
+}
+.empty p,
+.connection > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.connection {
+  max-width: 380px;
+  margin: 40px auto;
+  text-align: center;
+}
+.connection h1,
+.connection h2 {
+  margin: 16px 0 12px;
+}
+.connection form {
+  text-align: left;
+  margin-top: 28px;
+}
+.empty-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+label:not(.month-input) {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+input:not([type="month"]),
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  margin-bottom: 18px;
+  min-height: 46px;
+  font-size: 16px;
+}
+textarea {
+  resize: vertical;
+}
+.primary,
+.secondary {
+  min-height: 46px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 20px;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.secondary {
+  background: var(--soft);
+  margin-top: 10px;
+}
+.notice {
+  display: flex;
+  gap: 10px;
+  background: var(--soft);
+  padding: 15px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.notice > svg {
+  flex-shrink: 0;
+  color: #bb6d30;
+  margin-top: 2px;
+}
+.notice p {
+  overflow-wrap: anywhere;
+}
+.expense-dialog {
+  width: min(480px, calc(100% - 24px));
+  max-height: calc(100dvh - 40px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  color: var(--text);
+  background: var(--surface);
+  overscroll-behavior: contain;
+}
+.expense-dialog::backdrop {
+  background: #0007;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wallet-caption {
+  display: flex;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 2px 0 26px;
+  overflow-wrap: anywhere;
+}
+.payment-info {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 8px 0;
+}
+.payment-info span {
+  color: var(--muted);
+}
+.payment-info strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.review-amount {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 20px 0 7px;
+  overflow-wrap: anywhere;
+}
+.review-title {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.review-details {
+  margin: 24px 0;
+  font-size: 13px;
+}
+.review-details div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.review-details dt {
+  color: var(--muted);
+}
+.review-details dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.pending-note {
+  line-height: 1.6;
+}
+.app-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 20px 12px
+    calc(24px + max(env(safe-area-inset-bottom), var(--content-bottom)));
+}
+.footer-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.toast {
+  position: fixed;
+  bottom: calc(24px + var(--content-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  background: var(--text);
+  color: var(--surface);
+  padding: 13px 18px;
+  border-radius: 6px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13px;
+  z-index: 5;
+}
+.skeleton-list {
+  display: grid;
+  gap: 12px;
+}
+.skeleton {
+  height: 84px;
+  border-radius: 6px;
+  background: var(--soft);
+  animation: pulse 1.4s infinite alternate;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+[data-theme="dark"] {
+  --accent: #64cfa6;
+  --accent-soft: #143a2e;
+}
+[data-theme="dark"] .primary {
+  background: #19805f;
+  color: #fff;
+}
+[data-theme="dark"] .personal {
+  color: #f0bd74;
+  background: #382e20;
+}
+@media (max-width: 380px) {
+  main {
+    padding: 24px 16px 30px;
+  }
+  .app-header {
+    padding: 0 16px;
+  }
+  .wallet-row {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+  .currency-tag {
+    display: none;
+  }
+  .expense-row {
+    gap: 8px;
+    grid-template-columns: 32px minmax(0, 1fr) 100px;
+  }
+  .expense-row .row-icon {
+    width: 32px;
+    height: 36px;
+  }
+  .expense-amount {
+    font-size: 12px;
+  }
+  .total {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .skeleton {
+    animation: none;
+  }
+}

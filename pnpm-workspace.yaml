@@ -3,6 +3,7 @@ packages:
   - "packages/*"
 pmOnFail: ignore
 allowBuilds:
+  esbuild: true
   '@firebase/util': true
   canvas: true
   protobufjs: true

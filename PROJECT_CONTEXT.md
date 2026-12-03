@@ -123,8 +123,13 @@ The settlement algorithm should start simple and deterministic:
 ### Telegram Expense Entry
 
 Telegram is an additional client. The bot lives in the separate
-`E:\Tino\tino-telebot` project and always calls the Express backend; it must
-never access Supabase directly.
+`tino-telebot` project. The legacy VPS/Telegraf implementation calls Express.
+An opt-in Telegram Serverless implementation under `tgcloud/` now calls Supabase
+directly through the service-role-only `telegram_serverless` RPC. This is an
+explicit exception to the previous backend-only database-access rule. The RPC
+rechecks account linking, wallet ownership/membership and idempotency. See
+`tino-telebot/SERVERLESS.md` for setup and limitations; it is not yet a full
+replacement for legacy attachments, OCR, timers, push delivery or summaries.
 
 Account linking flow:
 
@@ -363,6 +368,12 @@ Database:
 ## Current Repository State
 
 Current workspace packages:
+
+- `apps/telegram`: React/Vite Telegram Mini App. Wallet listing, paginated monthly
+  expenses, account linking and reviewed equal-split expense creation. Backend
+  endpoints live in `tino-telebot/tgcloud/endpoints`; Telegram verifies initData,
+  and service-role-only Supabase RPC rechecks membership. Hosted with the bot via
+  `tino-telebot/tgcloud.jsonc`; no frontend database secrets or VPS dependency.
 
 - `apps/web`: Next.js web application.
 
